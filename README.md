@@ -21,3 +21,11 @@ $ pip install -r requirements.txt
 ### Setup the environment variables
 $ cp .env.example .env
 Set your environment variables in the .env file. Like OPENAI_API_KEY value.
+
+## RUN THE FASTAPI SERVER
+
+uvicorn main:app --reload --host 0.0.0.0 --port 5000
+
+## POSTMAN Collection
+dowenload the postman collection from [/mnt/d/Mini_Rag/mini-rag-app/assets/mini-rag-app.postman_collection.json]
+(/mnt/d/Mini_Rag/mini-rag-app/assets/mini-rag-app.postman_collection.json)
