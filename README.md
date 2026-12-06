@@ -9,7 +9,7 @@ Download and install MiniConda from here
 Create a new environment using the following command:
 $ conda create -n mini-rag python=3.8
 Activate the environment:
-$ conda activate mini-rag
+$ conda activate mini-rag-appstudo 
 $ cd src
 $ cd .. ارجع مجلد واحد للخلف
 $docker compose -f Docker/docker-compose.yaml ps
@@ -25,10 +25,11 @@ $ cp .env.example .env
 Set your environment variables in the .env file. Like OPENAI_API_KEY value.
 
 ## RUN THE FASTAPI SERVER
-uvicorn main:app --reload --host 0.0.0.0 --port 5000
+$uvicorn main:app --reload --host 0.0.0.0 --port 5000
 
 ## POSTMAN Collection
-dowenload the postman collection from [/mnt/d/Mini_Rag/mini-rag-app/assets/mini-rag-app.postman_collection.json]
+$ dowenload the postman collection from [/mnt/d/Mini_Rag/mini-rag-app/assets 
+$ mini-rag-app.postman_collection.json]
 (/mnt/d/Mini_Rag/mini-rag-app/assets/mini-rag-app.postman_collection.json)
 ## path mongodb-data 
 $ /home/ali/mongodb-data
@@ -38,3 +39,12 @@ $ docker start mongodb
 $ docker stop mongodb
 ## الدخول إلى MongoDB Shell والتعامل مع قاعدة البيانات: 
 $ docker exec -it mongodb mongosh
+
+
+## Run Docker Compose Services
+$ cd docker
+$ cp .env.example .env
+$ update .env with your credentials
+
+$ cd docker
+$ sudo docker compose up -d
