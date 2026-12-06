@@ -1,5 +1,9 @@
 from fastapi import FastAPI
 from routes import base, data
+# Import AsyncIOMotorClient to establish an asynchronous connection with MongoDB.
+# `AsyncIOMotorClient` from the Motor library is used to establish an asynchronous connection to MongoDB via `asyncio`.
+# In simple terms, it allows a FastAPI application to interact with MongoDB using `async/await` without blocking the event loop 
+# while waiting for database operations to complete.
 from motor.motor_asyncio import AsyncIOMotorClient 
 from helpers.config import get_settings
 
