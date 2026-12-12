@@ -7,13 +7,15 @@ class ProjectModel(BaseDataModel):
     def __init__(self, db_client: object):
         super().__init__(db_client=db_client)
         self.collection = self.db_client[DataBaseEnum.COLLECTION_PROJECT_NAME.value]
-
+    
+    # Create and initialize a ProjectController instance asynchronously.
+    # It creates the instance, initializes the MongoDB collection, and returns the ready-to-use instance.
     @classmethod
     async def create_instance(cls, db_client: object):
         instance = cls(db_client)
         await instance.init_collection()
         return instance   
-         
+    # Initialize the projects collection in MongoDB and create its required indexes if the collection does not exist.
     async def init_collection(self):
         all_collections = await self.db_client.list_collection_names()
         if DataBaseEnum.COLLECTION_PROJECT_NAME.value not in all_collections:

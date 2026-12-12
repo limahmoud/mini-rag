@@ -19,7 +19,8 @@ class Project(BaseModel):
 
     class Config:
         arbitrary_types_allowed = True
-
+    #  settings indexes for the Project collection in MongoDB. This method returns a list of dictionaries,
+    #  where each dictionary defines an index for the collection.
     @classmethod
     def get_indexes(cls):
 
