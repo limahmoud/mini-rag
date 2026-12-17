@@ -26,47 +26,37 @@ class ChunkModel(BaseDataModel):
                     index["key"],
                     name=index["name"],
                     unique=index["unique"]
-                )    
+                )
 
     async def create_chunk(self, chunk: DataChunk):
         result = await self.collection.insert_one(chunk.dict(by_alias=True, exclude_unset=True))
-        chunk.id = result.inserted_id
+        chunk._id = result.inserted_id
         return chunk
 
     async def get_chunk(self, chunk_id: str):
         result = await self.collection.find_one({
-            "id": ObjectId(chunk_id)
+            "_id": ObjectId(chunk_id)
         })
 
         if result is None:
             return None
         
         return DataChunk(**result)
-    # Define an asynchronous function to insert multiple chunks in batches.
-    async def insert_many_chunks(self, chunks: list, batch_size: int = 100):
 
-        # Loop through the chunks using batch_size as the step value.
+    async def insert_many_chunks(self, chunks: list, batch_size: int=100):
+
         for i in range(0, len(chunks), batch_size):
+            batch = chunks[i:i+batch_size]
 
-            # Extract a batch of chunks from the original list.
-            batch = chunks[i:i + batch_size]
-
-            # Prepare insert operations for all chunks in the current batch.
             operations = [
-                # Convert each chunk into a dictionary and prepare an insert operation.
                 InsertOne(chunk.dict(by_alias=True, exclude_unset=True))
-
-                # Iterate over each chunk in the current batch.
                 for chunk in batch
             ]
 
-            # Execute all insert operations in the current batch in MongoDB.
             await self.collection.bulk_write(operations)
-
-        # Return the total number of chunks processed.
+        
         return len(chunks)
-    
-    # It is used when a value of 1 is sent to `do_reset`; this function clears everything that came before—that is, the "old chunks."
+
     async def delete_chunks_by_project_id(self, project_id: ObjectId):
         result = await self.collection.delete_many({
             "chunk_project_id": project_id
@@ -74,6 +64,14 @@ class ChunkModel(BaseDataModel):
 
         return result.deleted_count
     
-    
+    async def get_poject_chunks(self, project_id: ObjectId, page_no: int=1, page_size: int=50):
+        records = await self.collection.find({
+                    "chunk_project_id": project_id
+                }).skip(
+                    (page_no-1) * page_size
+                ).limit(page_size).to_list(length=None)
 
-    
+        return [
+            DataChunk(**record)
+            for record in records
+        ]

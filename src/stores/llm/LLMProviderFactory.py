@@ -1,9 +1,11 @@
 
 from .LLMEnums import LLMEnums
 from .providers import OpenAIProvider, CoHereProvider
-
+# It includes a `config` [directory/file], which contains the project settings.
 class LLMProviderFactory:
     def __init__(self, config: dict):
+        # Store the configuration settings in the instance variable `self.config`.
+        # This allows the factory to access the configuration when creating provider instances.
         self.config = config
 
     def create(self, provider: str):
