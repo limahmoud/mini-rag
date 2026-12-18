@@ -21,7 +21,7 @@ class CoHereProvider(LLMInterface):
         self.embedding_model_id = None
         self.embedding_size = None
 
-        self.client = cohere.Client(api_key=self.api_key)
+        self.client = cohere.ClientV2(api_key=self.api_key)
         self.enums=CoHereEnums
         self.logger = logging.getLogger(__name__)
 
@@ -35,8 +35,9 @@ class CoHereProvider(LLMInterface):
     def process_text(self, text: str):
         return text[:self.default_input_max_characters].strip()
 
-    def generate_text(self, prompt: str, chat_history: list=[], max_output_tokens: int=None,
-                            temperature: float = None):
+    def generate_text(self, prompt: str, chat_history: list = [],
+                  max_output_tokens: int = None,
+                  temperature: float = None):
 
         if not self.client:
             self.logger.error("CoHere client was not set")
@@ -45,23 +46,29 @@ class CoHereProvider(LLMInterface):
         if not self.generation_model_id:
             self.logger.error("Generation model for CoHere was not set")
             return None
-        
+
         max_output_tokens = max_output_tokens if max_output_tokens else self.default_generation_max_output_tokens
-        temperature = temperature if temperature else self.default_generation_temperature
+        temperature = temperature if temperature is not None else self.default_generation_temperature
+
+        messages = chat_history.copy() if chat_history else []
+
+        messages.append({
+            "role": "user",
+            "content": self.process_text(prompt)
+        })
 
         response = self.client.chat(
-            model = self.generation_model_id,
-            chat_history = chat_history,
-            message = self.process_text(prompt),
-            temperature = temperature,
-            max_tokens = max_output_tokens
+            model=self.generation_model_id,
+            messages=messages,
+            temperature=temperature,
+            max_tokens=max_output_tokens
         )
 
-        if not response or not response.text:
+        if not response or not response.message:
             self.logger.error("Error while generating text with CoHere")
             return None
-        
-        return response.text
+
+        return response.message.content[0].text
     
     def embed_text(self, text: str, document_type: str = None):
         if not self.client:

@@ -63,7 +63,7 @@ class NLPController(BaseController):
         )
 
         return True
-
+    # search_vector_db_collection method is used to perform a semantic search in the vector database.
     def search_vector_db_collection(self, project: Project, text: str, limit: int = 10):
 
         # step1: get collection name
@@ -87,7 +87,7 @@ class NLPController(BaseController):
             return False
 
         return results
-    
+    # answer_rag_question method is used to answer a question using the RAG (Retrieval-Augmented Generation) approach.
     def answer_rag_question(self, project: Project, query: str, limit: int = 10):
         
         answer, full_prompt, chat_history = None, None, None
@@ -113,7 +113,9 @@ class NLPController(BaseController):
             for idx, doc in enumerate(retrieved_documents)
         ])
 
-        footer_prompt = self.template_parser.get("rag", "footer_prompt")
+        footer_prompt = self.template_parser.get("rag", "footer_prompt", {
+            "query": query
+        })
 
         # step3: Construct Generation Client Prompts
         chat_history = [

@@ -126,8 +126,12 @@ class QdrantDBProvider(VectorDBInterface):
                 return False
 
         return True
-
+    # The `query_points` method of the Qdrant client returns a `QueryResponse` object, 
+    # which contains a list of points that match the query. The `points` attribute within 
+    # the `QueryResponse` contains a list of search results.
     #The `points` attribute within the `QueryResponse` contains a list of search results. 
+
+    # search_by_vector method is used to perform a semantic search in the Qdrant vector database.
     def search_by_vector(self, collection_name: str, vector: list, limit: int = 5):
         # search==query_points
         # Here, `response` is not a list; it is an object of type `QueryResponse`.
